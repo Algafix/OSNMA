@@ -137,8 +137,11 @@ class ADKD0DataBlock:
         self.last_gst_updated = gst_page
         if word_type != 5:
             self.iod = data[:10]
+        word_changed = self.words.get(word_type) != data
         self.words[word_type] = data
-        if not self.gst_completed and len(self.words) == 5:
+        if len(self.words) == 5 and (not self.gst_completed or word_changed):
+            # The stream follows the words. A complete block whose word is replaced by another value is new data:
+            # it is as old as this change, which is what the TS test compares with the disclosure of the key.
             self.gst_completed = gst_page
             self._compute_data_stream()
 
