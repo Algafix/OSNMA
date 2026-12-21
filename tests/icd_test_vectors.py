@@ -23,6 +23,7 @@ from pathlib import Path
 from osnma.receiver.receiver import OSNMAReceiver
 from osnma.input_formats.input_misc import ICDTestVectors
 import osnma.utils.logger_factory as logger_factory
+from tests.isolated_run import isolated
 LOGS_PATH = Path(__file__).parent / 'logs/icd_test_logs/'
 
 
@@ -41,13 +42,15 @@ def get_base_logger_and_file_handler(logger_name):
 
 def run(input_module, config_dict, expected_results_dict):
 
-    osnma_r = OSNMAReceiver(input_module, config_dict)
-    osnma_r.start()
+    # The receiver writes key files into its execution folder: it works on a private copy of that folder
+    with isolated(config_dict) as run_config_dict:
+        osnma_r = OSNMAReceiver(input_module, run_config_dict)
+        osnma_r.start()
 
     general_logger, general_file_handler, general_log_filename = get_base_logger_and_file_handler('osnma')
     general_logger.removeHandler(general_file_handler)
 
-    status_log_filename = general_log_filename.rpartition('/')[0] + '/' + 'status_log.json'
+    status_log_filename = Path(general_log_filename).parent / 'status_log.json'
 
     with open(general_log_filename, 'r') as log_file:
         log_text = log_file.read()

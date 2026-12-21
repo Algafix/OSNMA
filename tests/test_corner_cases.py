@@ -23,6 +23,7 @@ from pathlib import Path
 from osnma.receiver.receiver import OSNMAReceiver
 from osnma.input_formats.input_sbf import SBF
 import osnma.utils.logger_factory as logger_factory
+from tests.isolated_run import isolated
 LOGS_PATH = Path(__file__).parent / 'logs/corner_cases_logs/'
 
 
@@ -41,8 +42,10 @@ def get_base_logger_and_file_handler():
 
 def run(input_module, config_dict, expected_results_dict):
 
-    osnma_r = OSNMAReceiver(input_module, config_dict)
-    osnma_r.start()
+    # The receiver writes key files into its execution folder: it works on a private copy of that folder
+    with isolated(config_dict) as run_config_dict:
+        osnma_r = OSNMAReceiver(input_module, run_config_dict)
+        osnma_r.start()
 
     base_logger, file_handler, log_filename = get_base_logger_and_file_handler()
     base_logger.removeHandler(file_handler)
