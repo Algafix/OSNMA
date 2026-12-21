@@ -166,3 +166,10 @@ tests/test_corner_cases/*/OSNMA_last_KROOT.txt
 
 /gnss_sdr_run/bladerf_8bit_4Msps.bin
 *_run/OSNMA_last_KROOT.txt
+/custom_run/adkd2_test_inav.sbf
+/metrics/scenarios/configuration_2/OSNMA_last_KROOT.txt
+/metrics/scenarios/old_town/OSNMA_last_KROOT.txt
+/metrics/scenarios/park_and_eu/OSNMA_last_KROOT.txt
+/metrics/scenarios/TTFF_test/OSNMA_last_KROOT.txt
+/metrics/scenarios/walk_atomium/OSNMA_last_KROOT.txt
+/osnma/utils/json_schema/test.json
